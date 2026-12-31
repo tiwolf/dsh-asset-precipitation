@@ -1069,7 +1069,7 @@ def test_resolve_data_dir_precedence(monkeypatch, tmp_path):
     monkeypatch.delenv("TAP_DATA_DIR")
     monkeypatch.setenv("LOCALAPPDATA", str(tmp_path / "localappdata"))
     assert Path(resolve_data_dir(None)) == (
-        tmp_path / "localappdata" / "dsh-tool-asset-precipitation"
+        tmp_path / "localappdata" / "dsh-asset-precipitation"
     )
 
     monkeypatch.delenv("LOCALAPPDATA")

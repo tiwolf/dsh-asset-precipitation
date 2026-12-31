@@ -1,5 +1,5 @@
 [project]
-name = "tool-asset-precipitation"
+name = "dsh-asset-precipitation"
 version = "0.1.0"
 description = "Team-level tool asset precipitation and reuse plugin for dsh-harness (see integrations/docs/GOAL.md)."
 requires-python = ">=3.11"

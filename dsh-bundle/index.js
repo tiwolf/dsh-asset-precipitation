@@ -44,7 +44,7 @@ import { join } from 'node:path'
 export const name = 'dsh-asset-precipitation'
 export const inject = ['tools']
 
-const DEFAULT_PROJECT_ROOT = 'E:\\Codes\\deepseek-harness\\integrations\\tool-asset-precipitation'
+const DEFAULT_PROJECT_ROOT = 'E:\\Codes\\deepseek-harness\\integrations\\dsh-asset-precipitation'
 const DEFAULT_TIMEOUT_MS = 90_000
 const MAX_BUFFER_BYTES = 16 * 1024 * 1024
 const DEFAULT_DASHBOARD_PORT = 8765

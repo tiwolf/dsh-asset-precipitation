@@ -6,7 +6,7 @@ English | [中文](README.zh.md)
 
 ### Plugin positioning and overview
 
-The Tool Asset Precipitation and Governance plugin (`dsh-asset-precipitation`) is a local DeepSeek Harness plugin that turns commands and scripts observed repeatedly and successfully during agent execution into searchable, reusable, and governable tool assets, and recommends existing assets to the model before later tasks begin. The plugin consists of the host plugin `dsh-bundle`, the Python bridge `bridge/dsh_bridge.py`, governance pipelines such as redaction and deduplication, and a local dashboard. The asset registry, smoke reports, invocation records, and audit chain live in local SQLite files under `%LOCALAPPDATA%\dsh-tool-asset-precipitation` on Windows or `~/.local/share/dsh-tool-asset-precipitation` elsewhere. The current implementation targets a single local machine and single user; the dashboard listens on `127.0.0.1` only and serves as a locally runnable, auditable tool-asset governance base rather than a multi-tenant online service.
+The Tool Asset Precipitation and Governance plugin (`dsh-asset-precipitation`) is a local DeepSeek Harness plugin that turns commands and scripts observed repeatedly and successfully during agent execution into searchable, reusable, and governable tool assets, and recommends existing assets to the model before later tasks begin. The plugin consists of the host plugin `dsh-bundle`, the Python bridge `bridge/dsh_bridge.py`, governance pipelines such as redaction and deduplication, and a local dashboard. The asset registry, smoke reports, invocation records, and audit chain live in local SQLite files under `%LOCALAPPDATA%\dsh-asset-precipitation` on Windows or `~/.local/share/dsh-asset-precipitation` elsewhere. The current implementation targets a single local machine and single user; the dashboard listens on `127.0.0.1` only and serves as a locally runnable, auditable tool-asset governance base rather than a multi-tenant online service.
 
 ### Core capabilities
 
@@ -28,7 +28,7 @@ python -m venv .venv
 From the repository root, install the `dsh-bundle` directory that declares `dsh.bundle` into the target profile, then start that profile. Replace `pnpm dsh` with `dsh` when the CLI is installed globally:
 
 ```powershell
-pnpm dsh plugin --profile <profile> add ./integrations/tool-asset-precipitation/dsh-bundle
+pnpm dsh plugin --profile <profile> add ./integrations/dsh-asset-precipitation/dsh-bundle
 pnpm dsh --profile <profile>
 ```
 
@@ -47,9 +47,9 @@ Override plugin configuration in the profile's `cordis.patch.yml` by plugin row 
 | Option | Default | Description |
 | --- | --- | --- |
 | `python` | `TAP_PYTHON`, else `<default project root>/.venv/Scripts/python.exe`, else `python` on `PATH` | Python interpreter path |
-| `projectRoot` | Absolute path of `integrations/tool-asset-precipitation` in the current repository | Root directory for Python modules and the bridge script |
+| `projectRoot` | Absolute path of `integrations/dsh-asset-precipitation` in the current repository | Root directory for Python modules and the bridge script |
 | `script` | `<projectRoot>/bridge/dsh_bridge.py` | Bridge script path |
-| `dataDir` | Resolved from `TAP_DATA_DIR`, then `%LOCALAPPDATA%\dsh-tool-asset-precipitation` | Data directory |
+| `dataDir` | Resolved from `TAP_DATA_DIR`, then `%LOCALAPPDATA%\dsh-asset-precipitation` | Data directory |
 | `timeoutMs` | `90000` | Timeout for one bridge call |
 | `capture.enabled` | `true` | Enables execution capture |
 | `capture.tools` | `["pwsh", "shell", "bash"]` | Tool names captured |
@@ -62,8 +62,8 @@ Override plugin configuration in the profile's `cordis.patch.yml` by plugin row 
 ```yaml
 - id: dsh-asset-precipitation
   config:
-    projectRoot: E:/Codes/deepseek-harness/integrations/tool-asset-precipitation
-    python: E:/Codes/deepseek-harness/integrations/tool-asset-precipitation/.venv/Scripts/python.exe
+    projectRoot: E:/Codes/deepseek-harness/integrations/dsh-asset-precipitation
+    python: E:/Codes/deepseek-harness/integrations/dsh-asset-precipitation/.venv/Scripts/python.exe
     dashboard:
       port: 8765
       actor: demo

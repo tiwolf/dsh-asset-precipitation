@@ -6,7 +6,7 @@
 const vm = require('vm');
 const fs = require('fs');
 
-const clientPath = 'E:/Codes/deepseek-harness/integrations/tool-asset-precipitation/dsh-bundle/lib/client.js';
+const clientPath = 'E:/Codes/deepseek-harness/integrations/dsh-asset-precipitation/dsh-bundle/lib/client.js';
 const code = fs.readFileSync(clientPath, 'utf8');
 
 function fail(message) {

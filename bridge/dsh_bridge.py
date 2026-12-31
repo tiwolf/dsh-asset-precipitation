@@ -6,9 +6,9 @@ exits 0; argument or infrastructure failures print
 ``{"ok": false, "error": {"code", "message"}}`` on stderr and exit 1.
 
 Registry and smoke-report databases live in a persistent data directory
-(``--data-dir`` > ``TAP_DATA_DIR`` > ``%LOCALAPPDATA%\\dsh-tool-asset-
-precipitation`` > ``~/.local/share/...``), so registry state survives DSH
-restarts. The single DSH host plugin (``integrations/tool-asset-precipitation/
+(``--data-dir`` > ``TAP_DATA_DIR`` > ``%LOCALAPPDATA%\\dsh-asset-precipitation``
+> ``~/.local/share/...``), so registry state survives DSH
+restarts. The single DSH host plugin (``integrations/dsh-asset-precipitation/
 dsh-bundle``) shells out to this script with one subcommand per tool call.
 """
 
@@ -86,9 +86,9 @@ def resolve_data_dir(cli_value: str | None) -> Path:
         return Path(env)
     local = os.environ.get("LOCALAPPDATA")
     if local:
-        return Path(local) / "dsh-tool-asset-precipitation"
+        return Path(local) / "dsh-asset-precipitation"
     try:
-        return Path.home() / ".local" / "share" / "dsh-tool-asset-precipitation"
+        return Path.home() / ".local" / "share" / "dsh-asset-precipitation"
     except RuntimeError as exc:
         raise BridgeError(
             "NO_DATA_DIR",

@@ -6,7 +6,7 @@
 
 ### 插件定位与简介
 
-工具资产沉淀与治理插件（`dsh-asset-precipitation`）是 DeepSeek Harness 的本地插件，用于把 Agent 执行过程中反复出现且有效的命令与脚本沉淀为可检索、可复用、可治理的工具资产，并在后续任务开始前按需把已有资产推荐给模型。插件由宿主插件 `dsh-bundle`、Python 桥接脚本 `bridge/dsh_bridge.py`、脱敏与查重等治理流水线以及本地看板组成；资产注册表、冒烟报告、调用记录与审计链保存在本地 SQLite 文件中，默认数据目录为 `%LOCALAPPDATA%\dsh-tool-asset-precipitation`（非 Windows 环境为 `~/.local/share/dsh-tool-asset-precipitation`）。当前实现面向单机单用户部署，看板服务仅监听 `127.0.0.1`，定位是可本地运行、可审计的工具资产治理底座，而不是多租户在线服务。
+工具资产沉淀与治理插件（`dsh-asset-precipitation`）是 DeepSeek Harness 的本地插件，用于把 Agent 执行过程中反复出现且有效的命令与脚本沉淀为可检索、可复用、可治理的工具资产，并在后续任务开始前按需把已有资产推荐给模型。插件由宿主插件 `dsh-bundle`、Python 桥接脚本 `bridge/dsh_bridge.py`、脱敏与查重等治理流水线以及本地看板组成；资产注册表、冒烟报告、调用记录与审计链保存在本地 SQLite 文件中，默认数据目录为 `%LOCALAPPDATA%\dsh-asset-precipitation`（非 Windows 环境为 `~/.local/share/dsh-asset-precipitation`）。当前实现面向单机单用户部署，看板服务仅监听 `127.0.0.1`，定位是可本地运行、可审计的工具资产治理底座，而不是多租户在线服务。
 
 ### 核心功能
 
@@ -28,7 +28,7 @@ python -m venv .venv
 在仓库根目录把包含 `dsh.bundle` 声明的 `dsh-bundle` 目录安装到目标 profile，然后启动该 profile。已全局安装 CLI 时把 `pnpm dsh` 换成 `dsh`：
 
 ```powershell
-pnpm dsh plugin --profile <profile> add ./integrations/tool-asset-precipitation/dsh-bundle
+pnpm dsh plugin --profile <profile> add ./integrations/dsh-asset-precipitation/dsh-bundle
 pnpm dsh --profile <profile>
 ```
 
@@ -47,9 +47,9 @@ pnpm dsh --profile <profile>
 | 配置项 | 默认值 | 说明 |
 | --- | --- | --- |
 | `python` | `TAP_PYTHON`，否则 `<默认项目目录>/.venv/Scripts/python.exe`，最后回退 `PATH` 中的 `python` | Python 解释器路径 |
-| `projectRoot` | 当前仓库 `integrations/tool-asset-precipitation` 的绝对路径 | Python 模块与桥接脚本根目录 |
+| `projectRoot` | 当前仓库 `integrations/dsh-asset-precipitation` 的绝对路径 | Python 模块与桥接脚本根目录 |
 | `script` | `<projectRoot>/bridge/dsh_bridge.py` | 桥接脚本路径 |
-| `dataDir` | 未指定时按 `TAP_DATA_DIR`、`%LOCALAPPDATA%\dsh-tool-asset-precipitation` 依次解析 | 数据目录 |
+| `dataDir` | 未指定时按 `TAP_DATA_DIR`、`%LOCALAPPDATA%\dsh-asset-precipitation` 依次解析 | 数据目录 |
 | `timeoutMs` | `90000` | 单次桥接调用超时时间 |
 | `capture.enabled` | `true` | 是否启用执行捕获 |
 | `capture.tools` | `["pwsh", "shell", "bash"]` | 参与捕获的工具名列表 |
@@ -62,8 +62,8 @@ pnpm dsh --profile <profile>
 ```yaml
 - id: dsh-asset-precipitation
   config:
-    projectRoot: E:/Codes/deepseek-harness/integrations/tool-asset-precipitation
-    python: E:/Codes/deepseek-harness/integrations/tool-asset-precipitation/.venv/Scripts/python.exe
+    projectRoot: E:/Codes/deepseek-harness/integrations/dsh-asset-precipitation
+    python: E:/Codes/deepseek-harness/integrations/dsh-asset-precipitation/.venv/Scripts/python.exe
     dashboard:
       port: 8765
       actor: demo

@@ -1,22 +1,22 @@
 # Bilingual-pair consistency record for README.md (docs/i18n/README.md): per heading
 # section, a hash of its English and Chinese blocks outside code blocks and generated regions.
 # After editing either side, bring the other along and re-record with:
-#   pnpm run verify-translation-pairing --write integrations/tool-asset-precipitation/dsh-bundle/README.md
+#   pnpm run verify-translation-pairing --write integrations/dsh-asset-precipitation/dsh-bundle/README.md
 /dsh-asset-precipitation:
-  en: 38301c7fadf5491a
-  zh: e0ba64eecd1cc1e5
+  en: 22ccc5547332e9ae
+  zh: fbc10c3b360fec5a
 /dsh-asset-precipitation/summary:
   en: 30ac03ff33731529
   zh: a166cd4942b3a912
 /dsh-asset-precipitation/summary/plugin-positioning-and-overview:
-  en: c7a3f748c2f2d243
-  zh: 0cda1d50f9611afc
+  en: fa879cacdf1e5006
+  zh: 4155dfa72adccdb1
 /dsh-asset-precipitation/summary/core-capabilities:
   en: c3f7276ffd24180b
   zh: 508479f442fbf63e
 /dsh-asset-precipitation/summary/usage:
-  en: 6675f987a5a712df
-  zh: 82756a9d76b54d3b
+  en: 9b6d48271ca8c0ce
+  zh: e1b1c2279c71b17b
 /dsh-asset-precipitation/summary/tips-and-caveats:
   en: b8a58be40aeabe0e
   zh: 0adf51a201e506ae
