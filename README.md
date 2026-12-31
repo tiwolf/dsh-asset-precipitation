@@ -1,4 +1,4 @@
-# 工具资产沉淀与治理插件（tool-asset-precipitation）
+# 工具资产沉淀与治理插件（dsh-asset-precipitation）
 
 DeepSeek Harness 本地插件 `dsh-tool-asset-bridge` 的完整源码仓库：把 Agent 执行过程中反复出现且有效的命令与脚本沉淀为可检索、可复用、可治理的工具资产，并在后续任务开始前按需把已有资产推荐给模型。
 
@@ -93,10 +93,6 @@ node dsh-bundle/host-session-smoke.cjs
 | --- | --- |
 | [dsh-bundle/README.zh.md](dsh-bundle/README.zh.md) | 插件概述：定位、核心功能、使用方式、配置项、使用提示与注意事项 |
 | [dsh-bundle/README.md](dsh-bundle/README.md) | 上述概述的英文版本 |
-| [docs/GOAL.md](docs/GOAL.md) | 系统目标与硬性指标 |
-| [docs/TASKS_v2.1.md](docs/TASKS_v2.1.md) | 分阶段任务清单 |
-| [FINAL_ACCEPTANCE_REPORT.md](FINAL_ACCEPTANCE_REPORT.md) | 全量交付验收报告与指标口径 |
-| [benchmarks/dataset_v1/README.md](benchmarks/dataset_v1/README.md) | 基准数据集字段与评估方法 |
 
 ## 注意事项
 
