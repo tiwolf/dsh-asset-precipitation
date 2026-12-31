@@ -41,7 +41,7 @@ import { existsSync } from 'node:fs'
 import { connect } from 'node:net'
 import { join } from 'node:path'
 
-export const name = 'tool-asset-bridge'
+export const name = 'dsh-asset-precipitation'
 export const inject = ['tools']
 
 const DEFAULT_PROJECT_ROOT = 'E:\\Codes\\deepseek-harness\\integrations\\tool-asset-precipitation'
@@ -65,7 +65,7 @@ function resolvePython(config) {
   const explicit = typeof config.python === 'string' ? config.python.trim() : ''
   if (explicit) {
     if (!existsSync(explicit)) {
-      throw new Error(`tool-asset-bridge: configured python not found: ${explicit}`)
+      throw new Error(`dsh-asset-precipitation: configured python not found: ${explicit}`)
     }
     return explicit
   }
@@ -89,7 +89,7 @@ function resolveRuntime(config) {
     : join(projectRoot, 'bridge', 'dsh_bridge.py')
   if (!existsSync(script)) {
     throw new Error(
-      `tool-asset-bridge: bridge script not found at ${script} `
+      `dsh-asset-precipitation: bridge script not found at ${script} `
       + '(set projectRoot/script in the bundle config)',
     )
   }
@@ -390,7 +390,7 @@ function installDashboardServer(ctx, runtime, cfg) {
         try {
           child.kill()
         } catch (error) {
-          log.warn(`tool-asset-bridge: failed to stop dashboard server: ${error instanceof Error ? error.message : String(error)}`)
+          log.warn(`dsh-asset-precipitation: failed to stop dashboard server: ${error instanceof Error ? error.message : String(error)}`)
         }
       }
     }
@@ -398,13 +398,13 @@ function installDashboardServer(ctx, runtime, cfg) {
     probePort(options.host, options.port).then((occupied) => {
       if (disposed) return
       if (occupied) {
-        log.info(`tool-asset-bridge: dashboard server already listening on http://${options.host}:${options.port}; reusing it`)
+        log.info(`dsh-asset-precipitation: dashboard server already listening on http://${options.host}:${options.port}; reusing it`)
         return
       }
       const args = ['-m', 'dashboard.server', '--port', String(options.port)]
       if (options.live) args.push('--live', '--actor', options.actor)
       if (options.dataDir !== undefined) args.push('--data-dir', options.dataDir)
-      log.info(`tool-asset-bridge: starting dashboard server on http://${options.host}:${options.port}`)
+      log.info(`dsh-asset-precipitation: starting dashboard server on http://${options.host}:${options.port}`)
       try {
         child = spawn(runtime.python, args, {
           cwd: runtime.projectRoot,
@@ -413,28 +413,28 @@ function installDashboardServer(ctx, runtime, cfg) {
           env: { ...process.env, PYTHONUTF8: '1', PYTHONIOENCODING: 'utf-8' },
         })
       } catch (error) {
-        log.warn(`tool-asset-bridge: failed to spawn dashboard server: ${error instanceof Error ? error.message : String(error)}`)
+        log.warn(`dsh-asset-precipitation: failed to spawn dashboard server: ${error instanceof Error ? error.message : String(error)}`)
         return
       }
       child.stdout?.on('data', (chunk) => {
         const text = String(chunk).trim()
-        if (text !== '') log.info(`tool-asset-bridge: ${text}`)
+        if (text !== '') log.info(`dsh-asset-precipitation: ${text}`)
       })
       child.stderr?.on('data', (chunk) => {
         stderrTail = (stderrTail + String(chunk)).slice(-2000)
       })
       child.once('error', (error) => {
-        if (!stopping && !disposed) log.warn(`tool-asset-bridge: dashboard server failed: ${error.message}`)
+        if (!stopping && !disposed) log.warn(`dsh-asset-precipitation: dashboard server failed: ${error.message}`)
       })
       child.once('exit', (code, signal) => {
         if (stopping || disposed) return
         const detail = stderrTail.trim()
         if (code !== 0) {
-          log.warn(`tool-asset-bridge: dashboard server exited (${signal ?? `code ${code}`})${detail ? `: ${detail}` : ''}`)
+          log.warn(`dsh-asset-precipitation: dashboard server exited (${signal ?? `code ${code}`})${detail ? `: ${detail}` : ''}`)
         }
       })
     }).catch((error) => {
-      if (!disposed) log.warn(`tool-asset-bridge: dashboard probe failed: ${error instanceof Error ? error.message : String(error)}`)
+      if (!disposed) log.warn(`dsh-asset-precipitation: dashboard probe failed: ${error instanceof Error ? error.message : String(error)}`)
     })
 
     return () => {

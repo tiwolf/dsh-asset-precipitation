@@ -1,4 +1,4 @@
-# dsh-tool-asset-bridge
+# dsh-asset-precipitation
 
 English | [中文](README.zh.md)
 
@@ -6,7 +6,7 @@ English | [中文](README.zh.md)
 
 ### Plugin positioning and overview
 
-The Tool Asset Precipitation and Governance plugin (`dsh-tool-asset-bridge`) is a local DeepSeek Harness plugin that turns commands and scripts observed repeatedly and successfully during agent execution into searchable, reusable, and governable tool assets, and recommends existing assets to the model before later tasks begin. The plugin consists of the host plugin `dsh-bundle`, the Python bridge `bridge/dsh_bridge.py`, governance pipelines such as redaction and deduplication, and a local dashboard. The asset registry, smoke reports, invocation records, and audit chain live in local SQLite files under `%LOCALAPPDATA%\dsh-tool-asset-precipitation` on Windows or `~/.local/share/dsh-tool-asset-precipitation` elsewhere. The current implementation targets a single local machine and single user; the dashboard listens on `127.0.0.1` only and serves as a locally runnable, auditable tool-asset governance base rather than a multi-tenant online service.
+The Tool Asset Precipitation and Governance plugin (`dsh-asset-precipitation`) is a local DeepSeek Harness plugin that turns commands and scripts observed repeatedly and successfully during agent execution into searchable, reusable, and governable tool assets, and recommends existing assets to the model before later tasks begin. The plugin consists of the host plugin `dsh-bundle`, the Python bridge `bridge/dsh_bridge.py`, governance pipelines such as redaction and deduplication, and a local dashboard. The asset registry, smoke reports, invocation records, and audit chain live in local SQLite files under `%LOCALAPPDATA%\dsh-tool-asset-precipitation` on Windows or `~/.local/share/dsh-tool-asset-precipitation` elsewhere. The current implementation targets a single local machine and single user; the dashboard listens on `127.0.0.1` only and serves as a locally runnable, auditable tool-asset governance base rather than a multi-tenant online service.
 
 ### Core capabilities
 
@@ -60,7 +60,7 @@ Override plugin configuration in the profile's `cordis.patch.yml` by plugin row 
 | `dashboard.dataDir` | Same as `dataDir` | Dashboard data directory |
 
 ```yaml
-- id: dsh-tool-asset-bridge
+- id: dsh-asset-precipitation
   config:
     projectRoot: E:/Codes/deepseek-harness/integrations/tool-asset-precipitation
     python: E:/Codes/deepseek-harness/integrations/tool-asset-precipitation/.venv/Scripts/python.exe

@@ -1,4 +1,4 @@
-# dsh-tool-asset-bridge bundle patch: mount the host plugin row.
+# dsh-asset-precipitation bundle patch: mount the host plugin row.
 - insert:
-    - id: dsh-tool-asset-bridge
-      name: dsh-tool-asset-bridge
+    - id: dsh-asset-precipitation
+      name: dsh-asset-precipitation

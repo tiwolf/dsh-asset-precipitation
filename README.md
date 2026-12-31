@@ -1,6 +1,6 @@
 # 工具资产沉淀与治理插件（dsh-asset-precipitation）
 
-DeepSeek Harness 本地插件 `dsh-tool-asset-bridge` 的完整源码仓库：把 Agent 执行过程中反复出现且有效的命令与脚本沉淀为可检索、可复用、可治理的工具资产，并在后续任务开始前按需把已有资产推荐给模型。
+DeepSeek Harness 本地插件 `dsh-asset-precipitation` 的完整源码仓库：把 Agent 执行过程中反复出现且有效的命令与脚本沉淀为可检索、可复用、可治理的工具资产，并在后续任务开始前按需把已有资产推荐给模型。
 
 插件由宿主插件 `dsh-bundle`、Python 桥接 `bridge/dsh_bridge.py`、脱敏/查重/检索/治理流水线以及本地看板组成；资产注册表、冒烟报告、调用记录与审计链保存在本地 SQLite 文件中，默认数据目录为 `%LOCALAPPDATA%\dsh-tool-asset-precipitation`（非 Windows 环境为 `~/.local/share/dsh-tool-asset-precipitation`）。当前实现面向单机单用户部署，看板仅监听 `127.0.0.1`。
 
@@ -55,7 +55,7 @@ pnpm dsh --profile <profile>
 启动后插件会注册三个模型工具，默认启用捕获与前置注入两个生命周期钩子，并在 `127.0.0.1:8765` 启动看板服务。若默认路径不适用，可在 profile 的 `cordis.patch.yml` 中按插件行 id 覆盖：
 
 ```yaml
-- id: dsh-tool-asset-bridge
+- id: dsh-asset-precipitation
   config:
     projectRoot: <本仓库路径>
     python: <本仓库路径>/.venv/Scripts/python.exe

@@ -1,5 +1,5 @@
 /**
- * dsh-tool-asset-bridge — client face.
+ * dsh-asset-precipitation — client face.
  *
  * Registers one "Tool Assets" / "资产沉淀" entry in the conversation view slot.
  * The view self-fetches the local tool-asset precipitation dashboard (HTTP server
@@ -15,7 +15,7 @@
  * a react-only require (react is a baseline platform module).
  */
 window.__ModuleLoader__.load({
-  id: 'dsh-tool-asset-bridge',
+  id: 'dsh-asset-precipitation',
   factory: function (require) {
     'use strict';
     var module = { exports: {} };
@@ -35,7 +35,7 @@ window.__ModuleLoader__.load({
     var ACTIVITY_PAGE_LIMIT = 50;
     var ACTIVITY_MAX_ITEMS = 200;
     var ACTIVITY_POLL_MS = 3000;
-    var STYLE_ID = 'dsh-tool-asset-bridge-styles';
+    var STYLE_ID = 'dsh-asset-precipitation-styles';
 
     // ---- system-language aware copy -----------------------------------------
     var STRINGS = {
@@ -2453,7 +2453,7 @@ button.tap-act-tool-link:hover .tap-act-tool-name { text-decoration: underline; 
       });
     }
 
-    exports.name = 'dsh-tool-asset-bridge';
+    exports.name = 'dsh-asset-precipitation';
     exports.inject = ['slots'];
     exports.apply = apply;
     return exports;

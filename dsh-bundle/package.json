@@ -1,5 +1,5 @@
 {
-  "name": "dsh-tool-asset-bridge",
+  "name": "dsh-asset-precipitation",
   "version": "0.1.0",
   "private": true,
   "description": "DSH host plugin bridging the tool-asset precipitation pipeline: search, ingest, and overview tools backed by the local SQLite registry.",

@@ -37,7 +37,7 @@ const mod = defaultHandoff.factory((spec) => {
   if (spec !== 'react') throw new Error('unexpected require: ' + spec);
   return { createElement: () => null, useState: (x) => [x, () => {}], useEffect: () => {}, useRef: (x) => ({ current: x }) };
 });
-assert(mod.name === 'dsh-tool-asset-bridge', 'exports.name');
+assert(mod.name === 'dsh-asset-precipitation', 'exports.name');
 assert(Array.isArray(mod.inject) && mod.inject.includes('slots'), 'exports.inject');
 assert(typeof mod.apply === 'function', 'exports.apply is function');
 

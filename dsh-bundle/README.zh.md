@@ -6,7 +6,7 @@
 
 ### 插件定位与简介
 
-工具资产沉淀与治理插件（`dsh-tool-asset-bridge`）是 DeepSeek Harness 的本地插件，用于把 Agent 执行过程中反复出现且有效的命令与脚本沉淀为可检索、可复用、可治理的工具资产，并在后续任务开始前按需把已有资产推荐给模型。插件由宿主插件 `dsh-bundle`、Python 桥接脚本 `bridge/dsh_bridge.py`、脱敏与查重等治理流水线以及本地看板组成；资产注册表、冒烟报告、调用记录与审计链保存在本地 SQLite 文件中，默认数据目录为 `%LOCALAPPDATA%\dsh-tool-asset-precipitation`（非 Windows 环境为 `~/.local/share/dsh-tool-asset-precipitation`）。当前实现面向单机单用户部署，看板服务仅监听 `127.0.0.1`，定位是可本地运行、可审计的工具资产治理底座，而不是多租户在线服务。
+工具资产沉淀与治理插件（`dsh-asset-precipitation`）是 DeepSeek Harness 的本地插件，用于把 Agent 执行过程中反复出现且有效的命令与脚本沉淀为可检索、可复用、可治理的工具资产，并在后续任务开始前按需把已有资产推荐给模型。插件由宿主插件 `dsh-bundle`、Python 桥接脚本 `bridge/dsh_bridge.py`、脱敏与查重等治理流水线以及本地看板组成；资产注册表、冒烟报告、调用记录与审计链保存在本地 SQLite 文件中，默认数据目录为 `%LOCALAPPDATA%\dsh-tool-asset-precipitation`（非 Windows 环境为 `~/.local/share/dsh-tool-asset-precipitation`）。当前实现面向单机单用户部署，看板服务仅监听 `127.0.0.1`，定位是可本地运行、可审计的工具资产治理底座，而不是多租户在线服务。
 
 ### 核心功能
 
@@ -60,7 +60,7 @@ pnpm dsh --profile <profile>
 | `dashboard.dataDir` | 与 `dataDir` 相同 | 看板数据目录 |
 
 ```yaml
-- id: dsh-tool-asset-bridge
+- id: dsh-asset-precipitation
   config:
     projectRoot: E:/Codes/deepseek-harness/integrations/tool-asset-precipitation
     python: E:/Codes/deepseek-harness/integrations/tool-asset-precipitation/.venv/Scripts/python.exe
