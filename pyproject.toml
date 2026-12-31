@@ -1,0 +1,17 @@
+[project]
+name = "tool-asset-precipitation"
+version = "0.1.0"
+description = "Team-level tool asset precipitation and reuse plugin for dsh-harness (see integrations/docs/GOAL.md)."
+requires-python = ">=3.11"
+dependencies = [
+    "pydantic>=2.0,<3.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

@@ -1,0 +1,24 @@
+{
+  "name": "dsh-tool-asset-bridge",
+  "version": "0.1.0",
+  "private": true,
+  "description": "DSH host plugin bridging the tool-asset precipitation pipeline: search, ingest, and overview tools backed by the local SQLite registry.",
+  "type": "module",
+  "main": "./index.js",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./lib/client.js",
+    "./package.json": "./package.json"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web"
+    }
+  },
+  "engines": {
+    "dsh": "^0.4.0-rc.1"
+  }
+}

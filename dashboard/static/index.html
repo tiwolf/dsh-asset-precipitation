@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>工具资产沉淀治理看板</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <h1>工具资产沉淀治理看板</h1>
+    <nav class="tabs" aria-label="主导航">
+      <a href="#/overview" data-route="overview">效能总览</a>
+      <a href="#/leaderboard" data-route="leaderboard">排行榜与健康度</a>
+      <a href="#/reviews" data-route="reviews">复核工作台</a>
+    </nav>
+    <div class="controls">
+      <label>当前用户
+        <input id="actor-input" type="text" value="demo" autocomplete="off">
+      </label>
+      <label>时间范围
+        <select id="range-select">
+          <option value="7d">近 7 天</option>
+          <option value="30d">近 30 天</option>
+          <option value="custom">自定义</option>
+        </select>
+      </label>
+      <label id="start-label" hidden>开始
+        <input id="start-input" type="date">
+      </label>
+      <label id="end-label" hidden>结束
+        <input id="end-input" type="date">
+      </label>
+      <label>命名空间
+        <select id="namespace-select">
+          <option value="">全部</option>
+        </select>
+      </label>
+      <button id="refresh-btn" type="button">刷新</button>
+    </div>
+  </header>
+  <div id="banner" class="banner" hidden></div>
+  <main id="app" aria-live="polite"></main>
+  <footer class="foot">
+    数据来自审计哈希链与资产主表的预聚合视图（TTL 60s）；所有用户文本经转义渲染。
+  </footer>
+  <script src="app.js"></script>
+</body>
+</html>

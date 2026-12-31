@@ -1,0 +1,4 @@
+# dsh-tool-asset-bridge bundle patch: mount the host plugin row.
+- insert:
+    - id: dsh-tool-asset-bridge
+      name: dsh-tool-asset-bridge
