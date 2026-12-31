@@ -75,20 +75,9 @@ def _make_handler(api: DashboardApi):
             # tab can fetch.
             origin = self.headers.get("Origin")
             allowed = bool(origin) and _is_allowed_origin(origin)
-            self._debug_log_request(origin, allowed)
             if allowed:
                 self.send_header("Access-Control-Allow-Origin", origin)
                 self.send_header("Vary", "Origin")
-
-        def _debug_log_request(self, origin: object, allowed: bool) -> None:
-            """TEMP diagnostic: record the Origin the GUI sends so CORS can be fixed."""
-            try:
-                line = "origin=%r allowed=%s path=%s ua=%r\n" % (
-                    origin, allowed, self.path, self.headers.get("User-Agent"))
-                with open(Path(__file__).parent / ".request-debug.log", "a", encoding="utf-8") as fh:
-                    fh.write(line)
-            except OSError:
-                pass
 
         def do_OPTIONS(self) -> None:
             self.send_response(204)
