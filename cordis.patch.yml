@@ -1,0 +1,4 @@
+# dsh-asset-precipitation bundle patch: mount the host plugin row.
+- insert:
+    - id: dsh-asset-precipitation
+      name: dsh-asset-precipitation

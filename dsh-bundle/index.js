@@ -39,12 +39,13 @@ import { execFile, spawn } from 'node:child_process'
 import { createHash, randomUUID } from 'node:crypto'
 import { existsSync } from 'node:fs'
 import { connect } from 'node:net'
-import { join } from 'node:path'
+import { join, resolve } from 'node:path'
+import { fileURLToPath } from 'node:url'
 
 export const name = 'dsh-asset-precipitation'
 export const inject = ['tools']
 
-const DEFAULT_PROJECT_ROOT = 'E:\\Codes\\deepseek-harness\\integrations\\dsh-asset-precipitation'
+const DEFAULT_PROJECT_ROOT = resolve(fileURLToPath(new URL('.', import.meta.url)), '..')
 const DEFAULT_TIMEOUT_MS = 90_000
 const MAX_BUFFER_BYTES = 16 * 1024 * 1024
 const DEFAULT_DASHBOARD_PORT = 8765

@@ -28,7 +28,7 @@ python -m venv .venv
 在仓库根目录把包含 `dsh.bundle` 声明的 `dsh-bundle` 目录安装到目标 profile，然后启动该 profile。已全局安装 CLI 时把 `pnpm dsh` 换成 `dsh`：
 
 ```powershell
-pnpm dsh plugin --profile <profile> add ./integrations/dsh-asset-precipitation/dsh-bundle
+pnpm dsh plugin --profile <profile> add ./integrations/dsh-asset-precipitation
 pnpm dsh --profile <profile>
 ```
 
@@ -47,7 +47,7 @@ pnpm dsh --profile <profile>
 | 配置项 | 默认值 | 说明 |
 | --- | --- | --- |
 | `python` | `TAP_PYTHON`，否则 `<默认项目目录>/.venv/Scripts/python.exe`，最后回退 `PATH` 中的 `python` | Python 解释器路径 |
-| `projectRoot` | 当前仓库 `integrations/dsh-asset-precipitation` 的绝对路径 | Python 模块与桥接脚本根目录 |
+| `projectRoot` | 根据插件所在位置（仓库或安装包根目录）推导 | Python 模块与桥接脚本根目录 |
 | `script` | `<projectRoot>/bridge/dsh_bridge.py` | 桥接脚本路径 |
 | `dataDir` | 未指定时按 `TAP_DATA_DIR`、`%LOCALAPPDATA%\dsh-asset-precipitation` 依次解析 | 数据目录 |
 | `timeoutMs` | `90000` | 单次桥接调用超时时间 |
@@ -62,8 +62,8 @@ pnpm dsh --profile <profile>
 ```yaml
 - id: dsh-asset-precipitation
   config:
-    projectRoot: E:/Codes/deepseek-harness/integrations/dsh-asset-precipitation
-    python: E:/Codes/deepseek-harness/integrations/dsh-asset-precipitation/.venv/Scripts/python.exe
+    projectRoot: ../dsh-asset-precipitation
+    python: ../dsh-asset-precipitation/.venv/Scripts/python.exe
     dashboard:
       port: 8765
       actor: demo
@@ -85,6 +85,6 @@ pnpm dsh --profile <profile>
 - **捕获不等于自动入库**：`tools/post-execute` 只把通过过滤的事件追加到 `trace_wal.jsonl` 队列，插件内没有常驻消费者自动处理该队列；资产入库需通过 `tool_asset_ingest` 或 `bridge/dsh_bridge.py ingest` 触发，由门禁、查重与冒烟流程完成。
 - **统计口径**：看板中的“检索命中”来自 `search` 写入的 `TOOL_REUSED` 审计，只代表资产在搜索结果中被暴露，不代表真实调用；当统计窗口内没有 `InvocationRecord` 时，复用率、复用成功、节省 Token、节省工时、复用事件与趋势按审计中的复用成功事件估算（每次默认 2,000 tokens，工时按 2,000 tokens 折算为 1 小时）。总览默认统计窗口为 7 天，活动流为实时全量，会话视图按当前会话过滤，因此活动流条数可能与总览数值不同；需要真实调用口径时可用 `record-invocation` 写入调用记录，存在调用记录时指标优先以调用记录为准。
 - **会话由宿主绑定**：无论工具参数还是钩子入参，宿主都会用当前 Agent 会话覆盖 `session_id`，模型传入的 `session_id` 不会生效；会话归属与筛选均以宿主提供的会话 ID 为准。
-- **默认路径与平台限制**：`DEFAULT_PROJECT_ROOT` 是当前开发机的绝对路径，默认 `.venv` 回退也使用 Windows 目录结构；移动仓库、更换机器或在非 Windows 系统运行时，需要配置 `projectRoot` 与 `python`（或设置 `TAP_PYTHON`），并改用对应平台的虚拟环境解释器。
+- **默认路径与平台限制**：`DEFAULT_PROJECT_ROOT` 根据插件所在位置自动推导，默认 `.venv` 回退仍按 Windows 目录结构查找；移动仓库、更换机器或在非 Windows 系统运行时，需要配置 `python`（或设置 `TAP_PYTHON`）并安装运行依赖，必要时显式覆盖 `projectRoot`。
 - **看板仅限本地访问**：看板服务只绑定 `127.0.0.1`，CORS 仅允许回环地址与 `dsh-app://` 来源。内置面板固定请求 `http://127.0.0.1:8765` 并以 `actor=demo` 查询，修改 `dashboard.port` 或 `dashboard.actor` 后内置面板不会跟随，建议保持默认或自行访问对应端口与接口；默认 `demo` 账号注册为 Maintainer，不要把端口暴露到不可信网络。若端口已被其他进程占用，插件会直接复用该监听，卸载时不会关闭它。
 - **数据目录按敏感数据保护**：数据目录包含注册表、调用记录、审计链以及 `trace_wal.jsonl`，后者保存捕获到的命令、输入与输出原文，入库脱敏不会回写 WAL；该目录还可能持续增长。请限制目录访问权限、纳入备份，不要提交到版本库；清理或重置前先停止插件并确认已备份。

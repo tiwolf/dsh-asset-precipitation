@@ -28,7 +28,7 @@ python -m venv .venv
 From the repository root, install the `dsh-bundle` directory that declares `dsh.bundle` into the target profile, then start that profile. Replace `pnpm dsh` with `dsh` when the CLI is installed globally:
 
 ```powershell
-pnpm dsh plugin --profile <profile> add ./integrations/dsh-asset-precipitation/dsh-bundle
+pnpm dsh plugin --profile <profile> add ./integrations/dsh-asset-precipitation
 pnpm dsh --profile <profile>
 ```
 
@@ -47,7 +47,7 @@ Override plugin configuration in the profile's `cordis.patch.yml` by plugin row 
 | Option | Default | Description |
 | --- | --- | --- |
 | `python` | `TAP_PYTHON`, else `<default project root>/.venv/Scripts/python.exe`, else `python` on `PATH` | Python interpreter path |
-| `projectRoot` | Absolute path of `integrations/dsh-asset-precipitation` in the current repository | Root directory for Python modules and the bridge script |
+| `projectRoot` | Resolved from the plugin location (repository or installed package root) | Root directory for Python modules and the bridge script |
 | `script` | `<projectRoot>/bridge/dsh_bridge.py` | Bridge script path |
 | `dataDir` | Resolved from `TAP_DATA_DIR`, then `%LOCALAPPDATA%\dsh-asset-precipitation` | Data directory |
 | `timeoutMs` | `90000` | Timeout for one bridge call |
@@ -85,6 +85,6 @@ You can also run the dashboard server or bridge commands directly from the plugi
 - **Capture is not automatic ingestion**: `tools/post-execute` only appends accepted events to the `trace_wal.jsonl` queue; the plugin contains no resident consumer that drains that queue automatically. Ingestion happens through `tool_asset_ingest` or `bridge/dsh_bridge.py ingest`, which run the gate, dedup, and smoke pipeline.
 - **Metric semantics**: Retrieval hits in the dashboard come from `TOOL_REUSED` audit records written by `search` and only mean the asset appeared in search results, not that it was actually called. When a statistics window contains no `InvocationRecord`, reuse rate, reuse success, tokens saved, work hours saved, reuse events, and the trend are estimated from audit reuse-success events (2,000 tokens per event by default; work hours treat 2,000 tokens as one hour). The overview defaults to a 7-day window, the activity stream is real-time and unbounded, and the session view filters by the current session, so activity counts may differ from overview values. Use `record-invocation` to write real invocation records; when present, metrics prefer invocation records.
 - **Session binding by the host**: For both tool arguments and hook inputs, the host overwrites `session_id` with the current Agent session, so a `session_id` supplied by the model does not take effect; ownership and filtering follow the session ID provided by the host.
-- **Default paths and platform limits**: `DEFAULT_PROJECT_ROOT` is an absolute path on the current development machine, and the default `.venv` fallback also assumes the Windows directory layout. After moving the repository, changing machines, or running on a non-Windows system, configure `projectRoot` and `python` (or set `TAP_PYTHON`) and use the interpreter from the platform's virtual environment.
+- **Default paths and platform limits**: `DEFAULT_PROJECT_ROOT` is derived from the plugin location, and the default `.venv` fallback assumes the Windows directory layout. After moving the repository, changing machines, or running on a non-Windows system, configure `python` (or set `TAP_PYTHON`) and install the runtime dependencies, and override `projectRoot` explicitly when needed.
 - **Dashboard is local-only**: The dashboard binds `127.0.0.1` only, and CORS allows only loopback origins and `dsh-app://`. The built-in panel always requests `http://127.0.0.1:8765` as `actor=demo`; changing `dashboard.port` or `dashboard.actor` does not update the panel, so keep the defaults or query the matching port and API directly. The default `demo` account is registered as Maintainer; do not expose the port to untrusted networks. If the port is already occupied by another process, the plugin reuses that listener and does not close it on unload.
 - **Treat the data directory as sensitive**: The data directory contains the registry, invocation records, audit chain, and `trace_wal.jsonl`, which stores raw captured commands, inputs, and outputs; redaction during ingestion does not rewrite the WAL, and the directory may keep growing. Restrict access, back it up, and never commit it to version control; stop the plugin and confirm a backup before clearing or resetting it.

@@ -48,7 +48,7 @@ python -m venv .venv
 把包含 `dsh.bundle` 声明的 `dsh-bundle` 目录安装到目标 profile，然后启动该 profile（已全局安装 CLI 时把 `pnpm dsh` 换成 `dsh`）：
 
 ```powershell
-pnpm dsh plugin --profile <profile> add <本仓库路径>/dsh-bundle
+pnpm dsh plugin --profile <profile> add <本仓库路径>
 pnpm dsh --profile <profile>
 ```
 
@@ -64,7 +64,7 @@ pnpm dsh --profile <profile>
       actor: demo
 ```
 
-插件默认的 `DEFAULT_PROJECT_ROOT` 指向开发机绝对路径，换机器或非 Windows 环境运行时需要显式配置 `projectRoot` 与 `python`（或设置 `TAP_PYTHON`）。
+插件默认的 `DEFAULT_PROJECT_ROOT` 根据插件所在位置（仓库或安装包根目录）自动推导；默认 `.venv` 路径按 Windows 目录结构查找，换机器或非 Windows 环境运行时需要配置 `python`（或设置 `TAP_PYTHON`）并确保运行依赖已安装，必要时可显式覆盖 `projectRoot`。
 
 ### 3. 打开看板
 
